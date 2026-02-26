@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Check your USCIS immigration case status by receipt number"
+    />
+    <title>USCIS Case Status Checker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-gradient"></div>
+
+    <div class="app-container">
+      <!-- Sidebar: Saved Cases -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-tabs">
+            <button class="tab-btn active" id="tabCases" onclick="switchTab('cases')">Saved Cases</button>
+            <button class="tab-btn" id="tabHistory" onclick="switchTab('history')">Search History</button>
+          </div>
+          <span class="count" id="caseCount">0 cases</span>
+        </div>
+        <!-- Saved Cases Tab -->
+        <div class="sidebar-list" id="caseList">
+          <div class="sidebar-empty" id="emptyState">
+            <div class="icon">📋</div>
+            <p>
+              No saved cases yet.<br />Check a case to save it automatically.
+            </p>
+          </div>
+        </div>
+        <!-- Search History Tab -->
+        <div class="sidebar-list" id="historyList" style="display:none;">
+          <div class="sidebar-empty" id="historyEmptyState">
+            <div class="icon">🕐</div>
+            <p>
+              No search history yet.<br />Your searches will appear here.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="app-header">
+          <div class="app-logo">🏛️</div>
+          <h1>Case Status Checker</h1>
+          <p>Enter your USCIS receipt number to check your case status</p>
+        </div>
+
+        <!-- Search -->
+        <div class="search-card">
+          <form id="checkForm">
+            <div class="input-group">
+              <label for="receiptInput">Receipt Number</label>
+              <input
+                type="text"
+                id="receiptInput"
+                placeholder="e.g. IOE0933380072"
+                maxlength="13"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <div class="hint">
+                3 letters followed by 10 digits (e.g. IOE, EAC, WAC, LIN, SRC)
+              </div>
+            </div>
+            <button type="submit" class="check-btn" id="checkBtn">
+              <span class="spinner"></span>
+              <span class="btn-text">Check Status</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- CAPTCHA Notice -->
+        <div class="captcha-notice" id="captchaNotice">
+          <span class="icon">⚠️</span>
+          <p>
+            <strong>Action Required:</strong> A Chrome window has opened. Please
+            complete the human verification (CAPTCHA) in that window. The status
+            check will continue automatically once verified.
+          </p>
+        </div>
+
+        <!-- Error -->
+        <div class="error-card" id="errorCard">
+          <span class="icon">❌</span>
+          <p id="errorText"></p>
+        </div>
+
+        <!-- Results -->
+        <div class="result-card" id="resultCard">
+          <div class="result-header">
+            <h3>Case Status</h3>
+            <span class="result-receipt" id="resultReceipt"></span>
+          </div>
+          <div class="result-status">
+            <div class="dot" id="statusDot"></div>
+            <h4 id="statusText"></h4>
+          </div>
+          <div class="result-meta">
+            <div class="meta-item">
+              <div class="label">Date</div>
+              <div class="value" id="resultDate"></div>
+            </div>
+            <div class="meta-item">
+              <div class="label">Last Checked</div>
+              <div class="value" id="resultLastChecked"></div>
+            </div>
+          </div>
+          <div class="result-description">
+            <div class="label">Details</div>
+            <p id="resultDescription"></p>
+          </div>
+          <!-- Status History Timeline -->
+          <div class="history-section" id="historySection" style="display:none;">
+            <div class="label" style="margin-top:20px;">Status History</div>
+            <div class="history-timeline" id="historyTimeline"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

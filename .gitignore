@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# User data (contains receipt numbers and status history)
+cases.json
+!cases.json.example
+
+# Screenshots taken during status checks
+public/screenshots/
+
+# Result screenshots from standalone script
+result_screenshot.png
+debug_screenshot.png
+debug_page.png
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
